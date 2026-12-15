@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06110b">
+  <title>Daemon AI — Neural Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="/assets/daemon-logo.jpg" alt="Daemon AI"><div><b>DAEMON</b><small>NEURAL TERMINAL</small></div></div>
+    <div class="status"><i></i> SYSTEM ONLINE</div>
+    <button class="nav active">⌘ &nbsp; Terminal Chat</button>
+    <div class="side-label">ACCOUNT</div>
+    <div class="profile"><img id="avatar" src="/assets/daemon-logo.jpg" alt=""><div><b id="user-name">Guest Operator</b><small id="user-email">Belum terhubung</small></div></div>
+    <div class="quota-box"><div class="quota-head"><span>MESSAGE CORE</span><b id="quota">0 / 150</b></div><div class="bar"><span id="quota-bar"></span></div><small id="plan-label">FREE ACCESS</small></div>
+    <button id="vip-btn" class="vip-btn">✦ VIP PLUS · Rp25.000/bln</button>
+    <button id="login-btn" class="login-btn">↗ LOGIN WITH GOOGLE</button>
+    <button id="logout-btn" class="logout-btn hidden">LOGOUT</button>
+    <div class="side-foot">DAEMON CORE v1.0<br><span>SECURE CONNECTION · TLS</span></div>
+  </aside>
+  <main class="main">
+    <header><div><span class="eyebrow">/ ROOT / DAEMON / CHAT</span><h1>Neural <em>Interface</em></h1></div><div class="live"><i></i> LIVE SESSION</div></header>
+    <section class="welcome" id="welcome">
+      <div class="orb"><img src="/assets/daemon-logo.jpg" alt="Daemon"></div>
+      <div class="welcome-tag">[ DAEMON INTELLIGENCE ONLINE ]</div>
+      <h2>What do you want<br><em>to know today?</em></h2>
+      <p>Ajukan pertanyaan, minta bantuan mengerjakan soal, atau diskusikan ide bersama Daemon.</p>
+      <div class="suggestions">
+        <button data-prompt="Jelaskan apa itu JavaScript dengan contoh sederhana.">⌁ Belajar coding</button>
+        <button data-prompt="Bantu saya menyelesaikan soal matematika ini langkah demi langkah: ">⌗ Pecahkan soal</button>
+        <button data-prompt="Buatkan ide proyek aplikasi web yang menarik.">⟁ Ide proyek</button>
+      </div>
+    </section>
+    <section id="messages" class="messages" aria-live="polite"></section>
+    <div class="composer-wrap">
+      <div class="attach-row"><label class="attach">＋ Lampirkan gambar/video<input id="media-input" type="file" accept="image/*,video/*" multiple hidden></label><span id="media-note">Analisis media memerlukan provider vision/video yang kompatibel.</span></div>
+      <div id="preview" class="preview"></div>
+      <form id="chat-form" class="composer"><textarea id="prompt" rows="1" placeholder="Ketik perintah untuk Daemon..." maxlength="8000"></textarea><button id="send-btn" type="submit">SEND <span>➤</span></button></form>
+      <div class="composer-foot"><span>ENTER UNTUK KIRIM · SHIFT + ENTER BARIS BARU</span><span>DAEMON AI / ENCRYPTED SESSION</span></div>
+    </div>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="/firebase-config.js"></script>
+<script src="/app.js"></script>
+</body></html>
