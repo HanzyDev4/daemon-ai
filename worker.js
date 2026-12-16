@@ -93,23 +93,23 @@ async function handleApi(request, env) {
         return json({ error: "Batas pesan tercapai. Akun sedang cooldown.", cooldownUntil: new Date(until).toISOString(), plan: plan.plan }, 429);
       }
 
-      if (!env.DAEMON_TEXT_API) return json({ error: "Endpoint AI belum dikonfigurasi.", used: next.used }, 503);
-      const upstreamUrl = new URL(env.DAEMON_TEXT_API);
-      upstreamUrl.searchParams.set("q", prompt);
-      const upstream = await fetch(upstreamUrl.toString(), {
-        headers: env.DAEMON_UPSTREAM_API_KEY ? { Authorization: `Bearer ${env.DAEMON_UPSTREAM_API_KEY}` } : {},
-        signal: AbortSignal.timeout(45000)
-      });
-      const raw = await upstream.text();
-      if (!upstream.ok) return json({ error: "Penyedia AI sedang bermasalah.", used: next.used }, 502);
-      let parsed;
-      try { parsed = JSON.parse(raw); } catch { parsed = { response: raw }; }
-      const answer = parsed.answer || parsed.response || parsed.result || parsed.message || parsed.data?.answer || parsed.data?.response;
-      if (!answer || typeof answer !== "string") return json({ error: "Format jawaban API tidak dikenali. Periksa struktur JSON penyedia.", used: next.used }, 502);
-      return json({ answer, used: next.used, limit: plan.limit, plan: plan.plan });
-    } catch (e) {
-      console.error("Daemon chat error", e);
-      return json({ error: "Terjadi kesalahan saat memproses pesan." }, 500);
+      const used = Number(row.used || 0);
+const upstream = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": `Bearer ${env.GROQ_API_KEY}`
+  },
+  body: JSON.stringify({
+    model: "llama-3.3-70b-versatile",
+    messages: [{ role: "user", content: prompt }]
+  })
+});
+if (!upstream.ok) return json({ error: "Groq error" }, 502);
+const parsed = await upstream.json();
+const answer = parsed.choices?.[0]?.message?.content;
+if (!answer) return json({ error: "Groq kosong" }, 502);
+return json({ answer, used: used + 1, next: next, limit: plan.limit, plan: plan.plan });
     }
   }
 
