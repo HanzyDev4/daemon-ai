@@ -1,52 +1,115 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#06110b">
-  <title>Daemon AI — Neural Terminal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06110b">
+<title>Daemon AI — Neural Terminal</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} :root{--green:#42ff78;--green2:#13c951;--bg:#050b08;--panel:#09130e;--line:#193a25;--muted:#789080}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#102519 0,transparent 38%),var(--bg);color:#e8f5ec;font-family:'IBM Plex Mono',monospace;min-height:100vh}.shell{display:grid;grid-template-columns:270px 1fr;min-height:100vh}.sidebar{background:rgba(5,13,8,.94);border-right:1px solid var(--line);padding:24px 18px;display:flex;flex-direction:column;min-height:100vh}.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.brand img{width:52px;height:52px;border-radius:12px;object-fit:cover;border:1px solid #39f76e;box-shadow:0 0 20px #23d85b44}.brand b{display:block;font:800 18px Orbitron;letter-spacing:2px}.brand small,.side-foot,.side-label{font-size:9px;letter-spacing:1.4px;color:var(--muted)}.status,.live{font-size:10px;color:#8deca9;letter-spacing:1px;margin-bottom:28px}.status i,.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:8px}.nav{text-align:left;background:#102117;color:var(--green);border:1px solid #255b35;padding:13px;border-radius:8px;font:inherit;font-size:12px}.side-label{margin:34px 0 13px}.profile{display:flex;gap:10px;align-items:center;min-width:0}.profile img{width:36px;height:36px;border-radius:50%;object-fit:cover}.profile b,.profile small{display:block;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile b{font-size:11px}.profile small{font-size:9px;color:var(--muted);margin-top:4px}.quota-box{margin-top:30px;padding:14px;background:#0b1810;border:1px solid var(--line);border-radius:9px}.quota-head{display:flex;justify-content:space-between;font-size:9px;color:#a9c7b2}.quota-head b{color:var(--green)}.bar{height:5px;background:#1b3022;border-radius:9px;margin:12px 0 9px;overflow:hidden}.bar span{display:block;width:0;height:100%;background:linear-gradient(90deg,#13b94c,#71ff8c);transition:width .3s}.quota-box>small{font-size:9px;color:var(--muted)}.vip-btn,.login-btn,.logout-btn{margin-top:15px;padding:12px 9px;border-radius:7px;font:600 10px 'IBM Plex Mono';cursor:pointer}.vip-btn{background:#17341f;border:1px solid #4b9f5d;color:#b7ffc7}.login-btn{background:var(--green);border:0;color:#041008}.logout-btn{background:transparent;border:1px solid var(--line);color:#a9c7b2}.side-foot{margin-top:auto;line-height:2.1;padding-top:30px}.side-foot span{color:#3e7650}.main{padding:28px clamp(20px,5vw,76px) 22px;display:flex;flex-direction:column;min-height:100vh;max-width:1500px;width:100%;margin:auto}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px}.eyebrow,.welcome-tag{font-size:9px;letter-spacing:2px;color:#6ca67c}h1{font:600 24px Orbitron;margin:9px 0 0}h1 em,h2 em{font-style:normal;color:var(--green)}.live{margin:0}.welcome{margin:auto;text-align:center;max-width:650px;padding:35px 0}.orb{width:104px;height:104px;margin:0 auto 22px;border-radius:50%;padding:4px;border:1px solid #35ef6c;box-shadow:0 0 45px #1ce85a30}.orb img{width:100%;height:100%;object-fit:cover;border-radius:50%}.welcome-tag{color:var(--green)}h2{font:700 clamp(27px,4vw,42px) Orbitron;line-height:1.3;margin:17px 0}.welcome p{font-size:12px;line-height:1.8;color:#91a99a}.suggestions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:25px}.suggestions button{background:#0b1910;border:1px solid var(--line);color:#a9c7b2;border-radius:7px;padding:10px 12px;font:10px 'IBM Plex Mono';cursor:pointer}.suggestions button:hover{border-color:var(--green);color:var(--green)}.messages{width:100%;max-width:900px;margin:0 auto;flex:1;overflow:auto;padding:15px 0 25px}.message{display:flex;gap:12px;margin:18px 0;align-items:flex-start}.message .who{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#102819;color:var(--green);font-size:12px}.message.user .who{background:#19231c;color:#fff}.bubble{max-width:calc(100% - 45px);background:#0b1710;border:1px solid #183b24;border-radius:4px 12px 12px 12px;padding:13px 15px;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#101a14;border-color:#293c2e}.composer-wrap{width:100%;max-width:900px;margin:15px auto 0}.attach-row{display:flex;align-items:center;gap:12px;margin:0 0 9px}.attach{font-size:10px;color:var(--green);cursor:pointer}.attach:hover{text-decoration:underline}#media-note{font-size:9px;color:#718b79}.preview{display:flex;gap:8px;flex-wrap:wrap}.preview img,.preview video{max-width:100px;max-height:80px;border:1px solid var(--line);border-radius:6px}.composer{display:flex;gap:10px;align-items:flex-end;padding:10px;background:#09140d;border:1px solid #245333;border-radius:10px;box-shadow:0 0 25px #16c94a0d}.composer:focus-within{border-color:var(--green);box-shadow:0 0 22px #22ec5730}.composer textarea{flex:1;resize:vertical;min-height:44px;max-height:160px;background:transparent;border:0;outline:0;color:#e8f5ec;font:12px/1.6 'IBM Plex Mono';padding:10px}.composer textarea::placeholder{color:#587362}.composer button{height:42px;padding:0 17px;border:0;border-radius:6px;background:var(--green);color:#041008;font:700 10px 'IBM Plex Mono';cursor:pointer}.composer button:disabled{opacity:.5}.composer-foot{display:flex;justify-content:space-between;color:#52715b;font-size:8px;letter-spacing:.7px;padding:10px 2px}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#13271a;border:1px solid #3b8b50;color:#d6ffe0;padding:12px 17px;border-radius:7px;font-size:11px;transition:.25s;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{min-height:auto;padding:12px 15px;display:grid;grid-template-columns:1fr auto;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.brand{margin:0}.brand img{width:40px;height:40px}.status,.nav,.side-label,.profile,.quota-box,.side-foot{display:none}.vip-btn,.login-btn,.logout-btn{margin:0;padding:9px;font-size:9px}.main{min-height:calc(100vh - 70px);padding:18px 15px 12px}header{padding-bottom:14px}h1{font-size:18px}.live{font-size:8px}.welcome{padding:25px 0}.orb{width:82px;height:82px}.suggestions button{font-size:9px}.composer-foot span:last-child{display:none}.attach-row{flex-wrap:wrap}}
+</style>
 </head>
 <body>
 <div class="shell">
-  <aside class="sidebar">
-    <div class="brand"><img src="/assets/daemon-logo.jpg" alt="Daemon AI"><div><b>DAEMON</b><small>NEURAL TERMINAL</small></div></div>
-    <div class="status"><i></i> SYSTEM ONLINE</div>
-    <button class="nav active">⌘ &nbsp; Terminal Chat</button>
-    <div class="side-label">ACCOUNT</div>
-    <div class="profile"><img id="avatar" src="/assets/daemon-logo.jpg" alt=""><div><b id="user-name">Guest Operator</b><small id="user-email">Belum terhubung</small></div></div>
-    <div class="quota-box"><div class="quota-head"><span>MESSAGE CORE</span><b id="quota">0 / 150</b></div><div class="bar"><span id="quota-bar"></span></div><small id="plan-label">FREE ACCESS</small></div>
-    <button id="vip-btn" class="vip-btn">✦ VIP PLUS · Rp25.000/bln</button>
-    <button id="login-btn" class="login-btn">↗ LOGIN WITH GOOGLE</button>
-    <button id="logout-btn" class="logout-btn hidden">LOGOUT</button>
-    <div class="side-foot">DAEMON CORE v1.0<br><span>SECURE CONNECTION · TLS</span></div>
-  </aside>
-  <main class="main">
-    <header><div><span class="eyebrow">/ ROOT / DAEMON / CHAT</span><h1>Neural <em>Interface</em></h1></div><div class="live"><i></i> LIVE SESSION</div></header>
-    <section class="welcome" id="welcome">
-      <div class="orb"><img src="/assets/daemon-logo.jpg" alt="Daemon"></div>
-      <div class="welcome-tag">[ DAEMON INTELLIGENCE ONLINE ]</div>
-      <h2>What do you want<br><em>to know today?</em></h2>
-      <p>Ajukan pertanyaan, minta bantuan mengerjakan soal, atau diskusikan ide bersama Daemon.</p>
-      <div class="suggestions">
-        <button data-prompt="Jelaskan apa itu JavaScript dengan contoh sederhana.">⌁ Belajar coding</button>
-        <button data-prompt="Bantu saya menyelesaikan soal matematika ini langkah demi langkah: ">⌗ Pecahkan soal</button>
-        <button data-prompt="Buatkan ide proyek aplikasi web yang menarik.">⟁ Ide proyek</button>
-      </div>
-    </section>
-    <section id="messages" class="messages" aria-live="polite"></section>
-    <div class="composer-wrap">
-      <div class="attach-row"><label class="attach">＋ Lampirkan gambar/video<input id="media-input" type="file" accept="image/*,video/*" multiple hidden></label><span id="media-note">Analisis media memerlukan provider vision/video yang kompatibel.</span></div>
-      <div id="preview" class="preview"></div>
-      <form id="chat-form" class="composer"><textarea id="prompt" rows="1" placeholder="Ketik perintah untuk Daemon..." maxlength="8000"></textarea><button id="send-btn" type="submit">SEND <span>➤</span></button></form>
-      <div class="composer-foot"><span>ENTER UNTUK KIRIM · SHIFT + ENTER BARIS BARU</span><span>DAEMON AI / ENCRYPTED SESSION</span></div>
-    </div>
-  </main>
+<aside class="sidebar">
+<div class="brand"><img src="./assets/daemon-logo.jpg"><div><b>DAEMON</b><small>NEURAL TERMINAL</small></div></div>
+<div class="status"><i></i> SYSTEM ONLINE</div>
+<button class="nav active">⌘ &nbsp; Terminal Chat</button>
+<div class="side-label">ACCOUNT</div>
+<div class="profile"><img id="avatar" src="./assets/daemon-logo.jpg"><div><b id="user-name">Guest Operator</b><small id="user-email">Belum terhubung</small></div></div>
+<div class="quota-box"><div class="quota-head"><span>MESSAGE CORE</span><b id="quota">0 / 150</b></div><div class="bar"><span id="quota-bar"></span></div><small id="plan-label">FREE ACCESS</small></div>
+<button id="vip-btn" class="vip-btn">✦ VIP PLUS · Rp25.000/bln</button>
+<button id="login-btn" class="login-btn">↗ LOGIN WITH GOOGLE</button>
+<button id="logout-btn" class="logout-btn hidden">LOGOUT</button>
+<div class="side-foot">DAEMON CORE v1.0<br><span>SECURE CONNECTION · TLS</span></div>
+</aside>
+<main class="main">
+<header><div><span class="eyebrow">/ ROOT / DAEMON / CHAT</span><h1>Neural <em>Interface</em></h1></div><div class="live"><i></i> LIVE SESSION</div></header>
+<section class="welcome" id="welcome">
+<div class="orb"><img src="./assets/daemon-logo.jpg"></div>
+<div class="welcome-tag">[ DAEMON INTELLIGENCE ONLINE ]</div>
+<h2>What do you want<br><em>to know today?</em></h2>
+<p>Ajukan pertanyaan, minta bantuan mengerjakan soal, atau diskusikan ide bersama Daemon.</p>
+<div class="suggestions">
+<button data-prompt="Jelaskan apa itu JavaScript dengan contoh sederhana.">⌁ Belajar coding</button>
+<button data-prompt="Bantu saya menyelesaikan soal matematika ini langkah demi langkah: ">⌗ Pecahkan soal</button>
+<button data-prompt="Buatkan ide proyek aplikasi web yang menarik.">⟁ Ide proyek</button>
+</div>
+</section>
+<section id="messages" class="messages"></section>
+<div class="composer-wrap">
+<div class="attach-row"><label class="attach">＋ Lampirkan gambar/video<input id="media-input" type="file" accept="image/*,video/*" multiple hidden></label><span id="media-note">File akan tampil di preview.</span></div>
+<div id="preview" class="preview"></div>
+<form id="chat-form" class="composer"><textarea id="prompt" rows="1" placeholder="Ketik perintah untuk Daemon..." maxlength="8000"></textarea><button id="send-btn" type="submit">SEND <span>➤</span></button></form>
+<div class="composer-foot"><span>ENTER UNTUK KIRIM · SHIFT + ENTER BARIS BARU</span><span>DAEMON AI / ENCRYPTED SESSION</span></div>
+</div>
+</main>
 </div>
 <div id="toast" class="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="/firebase-config.js"></script>
-<script src="/app.js"></script>
-</body></html>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+// CONFIG UDAH DITEMPELIN - TINGGAL PAKE!
+const firebaseConfig = {
+  apiKey: "AIzaSyBLIRV8_mIGvLVvwgJHQkDOcUBGr4sDL3k",
+  authDomain: "daemon-ai-c9f79.firebaseapp.com",
+  projectId: "daemon-ai-c9f79",
+  storageBucket: "daemon-ai-c9f79.firebasestorage.app",
+  messagingSenderId: "54564767973",
+  appId: "1:54564767973:web:ef4ad034425547c0f46c0c",
+  measurementId: "G-G6D2Y76HV0"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const $ = s => document.querySelector(s);
+let currentUser=null, used=0, limit=150;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3000)}
+function addMessage(text,who="ai"){const row=document.createElement("div");row.className=`message ${who}`;row.innerHTML=`<div class="who">${who==="user"?"YOU":"D"}</div><div class="bubble"></div>`;row.querySelector(".bubble").textContent=text;$("#messages").append(row);row.scrollIntoView({behavior:"smooth"});return row.querySelector(".bubble")}
+function updateQuota(){ $("#quota").textContent=`${used} / ${limit}`; $("#quota-bar").style.width=`${Math.min(100,used/limit*100)}%`; }
+function daemonAnswer(q){
+  q=q.toLowerCase();
+  if(q.includes("halo")||q.includes("hai")||q.includes("hello")) return "Halo Operator! Daemon online. Mau nanya apa hari ini? Bisa soal coding, matematika, atau ide proyek.";
+  if(q.includes("javascript")||q.includes("js")) return "JavaScript itu bahasa pemrograman buat bikin web jadi hidup.\n\nContoh:\nlet nama = 'Han';\nconsole.log('Halo ' + nama);\n\nHasilnya: Halo Han\n\nMau lanjut belajar variabel, function, atau bikin kalkulator?";
+  if(q.includes("matematika")||q.includes("soal")||q.includes("hitung")||q.includes("kali")||q.includes("+")||q.includes("=")) return "Oke, kirim soal matematika lu lengkap dengan angkanya. Gua bakal pecahin langkah demi langkah:\n\n1. Tulis yang diketahui\n2. Tulis yang ditanya\n3. Pilih rumus\n4. Hitung pelan-pelan\n\nCoba kirim soalnya sekarang!";
+  if(q.includes("ide")||q.includes("proyek")||q.includes("aplikasi")) return "3 Ide Proyek paling cuan buat lu:\n\n1. DAEMON AI lu ini - lanjutin!\n2. Aplikasi Catatan + To-Do dengan login Google\n3. Aplikasi Kalkulator Uang Jajan + Grafik\n\nMau gua bikinin yang mana dulu?";
+  if(q.includes("siapa")||q.includes("kamu")) return "Gua DAEMON, Neural Terminal buatan lu sendiri. Versi 1.0, sistem online, siap bantu 24 jam.";
+  if(q.includes("terima")||q.includes("makasih")||q.includes("thanks")) return "Sama-sama Han! Gas terus proyeknya, jangan berhenti di tengah jalan. 🔥";
+  if(q.includes("vip")) return "VIP PLUS Rp25.000/bln: quota jadi unlimited, jawaban lebih panjang, prioritas cepat. Untuk sekarang masih demo ya!";
+  return `Oke, gua tangkap pertanyaan lu: "${q}"\n\nMenurut Daemon Core, ini poin pentingnya:\n1. Pahami dulu masalahnya\n2. Pecah jadi langkah kecil\n3. Coba satu-satu\n\nCoba tanya lebih spesifik, contoh: "Jelaskan JavaScript" atau "Bantu soal matematika 2+2", biar jawaban gua lebih akurat!`;
+}
+async function loadQuota(){
+  if(!currentUser) return;
+  const ref=db.collection("users").doc(currentUser.uid);
+  const snap=await ref.get();
+  if(snap.exists){ used=snap.data().used||0; limit=snap.data().limit||150; }
+  else{ used=0; await ref.set({name:currentUser.displayName,email:currentUser.email,photoURL:currentUser.photoURL,used:0,limit:150,plan:"free"}); }
+  updateQuota();
+}
+async function sendMessage(msg){
+  if(!currentUser){ toast("Login dengan Google dulu!"); return; }
+  if(used>=limit){ toast("Quota habis! Upgrade VIP untuk lanjut."); return; }
+  $("#welcome").classList.add("hidden");
+  addMessage(msg,"user");
+  const wait=addMessage("Daemon sedang mikir...");
+  $("#send-btn").disabled=true;
+  used++; updateQuota();
+  try{ await db.collection("users").doc(currentUser.uid).update({used:used}); }catch(e){}
+  setTimeout(()=>{ wait.textContent=daemonAnswer(msg); $("#send-btn").disabled=false; },800);
+}
+$("#chat-form").addEventListener("submit",e=>{e.preventDefault();const v=$("#prompt").value.trim();if(!v)return;$("#prompt").value="";sendMessage(v)});
+$("#prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#chat-form").requestSubmit()}});
+document.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>{$("#prompt").value=b.dataset.prompt;$("#prompt").focus()}));
+$("#media-input").addEventListener("change",e=>{const files=[...e.target.files];$("#preview").innerHTML="";files.forEach(f=>{const url=URL.createObjectURL(f);const el=document.createElement(f.type.startsWith("video/")?"video":"img");el.src=url;if(el.tagName==="VIDEO")el.controls=true;$("#preview").append(el)});if(files.length)toast("File dipilih!")});
+$("#login-btn").addEventListener("click",async()=>{try{ const p=new firebase.auth.GoogleAuthProvider(); await auth.signInWithPopup(p);}catch(e){toast(e.message)}});
+$("#logout-btn").addEventListener("click",()=>auth.signOut());
+$("#vip-btn").addEventListener("click",()=>toast("VIP PLUS Rp25.000/bln - Coming Soon! Untuk sekarang quota Free 150/hari."));
+auth.onAuthStateChanged(async u=>{
+  currentUser=u;
+  if(u){ $("#user-name").textContent=u.displayName||"Operator"; $("#user-email").textContent=u.email; $("#avatar").src=u.photoURL||"./assets/daemon-logo.jpg"; $("#login-btn").classList.add("hidden"); $("#logout-btn").classList.remove("hidden"); $("#welcome").classList.add("hidden"); await loadQuota(); }
+  else{ $("#user-name").textContent="Guest Operator"; $("#user-email").textContent="Belum terhubung"; $("#login-btn").classList.remove("hidden"); $("#logout-btn").classList.add("hidden"); $("#welcome").classList.remove("hidden"); used=0; updateQuota(); }
+});
+</script>
+</body>
+</html>
